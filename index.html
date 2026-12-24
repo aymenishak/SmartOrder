@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>SmartOrder — Order Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><strong>Smart<span>Order</span></strong><small>SELLER WORKSPACE</small></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="dashboard"><i class="ico">▦</i><span>Dashboard</span></button>
+        <button class="nav-item" data-page="orders"><i class="ico">☷</i><span>All orders</span><b id="navOrderCount">12</b></button>
+        <button class="nav-item" data-page="customers"><i class="ico">♙</i><span>Customers</span></button>
+      </nav>
+      <div class="workspace-label tools-label">MANAGE</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="products"><i class="ico">▧</i><span>Products</span></button>
+        <button class="nav-item" data-page="analytics"><i class="ico">◫</i><span>Analytics</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Keep everything<br>under control.</strong>
+          <p>Your orders, organized in one place.</p>
+          <div class="help-line"><span></span></div>
+        </div>
+        <button class="nav-item" data-page="settings"><i class="ico">⚙</i><span>Settings</span></button>
+        <div class="profile">
+          <div class="avatar">AS</div>
+          <div class="profile-info"><strong>Alex Seller</strong><small>Demo account</small></div>
+          <span class="more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <div class="demo-pill"><span></span> DEMO MODE</div>
+          <button class="icon-btn" title="Notifications">♧<i></i></button>
+          <div class="top-avatar">AS</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><div class="eyebrow">TUESDAY, DECEMBER 23, 2026</div><h1>Good evening, Alex <span class="wave">✦</span></h1><p>Here’s what’s happening with your store today.</p></div>
+          <button class="btn btn-primary" id="quickAdd"><span>＋</span> Create new order</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total orders</span><span class="stat-icon orange">▤</span></div><div class="stat-value" id="statTotal">128</div><div class="stat-foot"><span class="trend">↗ 12.8%</span><span>vs. last month</span></div><div class="sparkline s1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending orders</span><span class="stat-icon yellow">◷</span></div><div class="stat-value" id="statPending">18</div><div class="stat-foot"><span class="muted-trend">Needs attention</span><span>right now</span></div><div class="sparkline s2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="statCompleted">94</div><div class="stat-foot"><span class="trend">↗ 8.2%</span><span>vs. last month</span></div><div class="sparkline s3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Total revenue</span><span class="stat-icon purple">↗</span></div><div class="stat-value revenue" id="statRevenue">248,500 <small>DZD</small></div><div class="stat-foot"><span class="trend">↗ 14.3%</span><span>vs. last month</span></div><div class="sparkline s4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel revenue-panel">
+            <div class="panel-heading"><div><h2>Revenue overview</h2><p>Track your sales performance</p></div><select id="chartPeriod" class="select-small"><option>Last 7 days</option><option>Last 30 days</option></select></div>
+            <div class="chart-summary"><strong>82,450 <small>DZD</small></strong><span class="trend">↗ 10.4%</span><span class="chart-note">compared to previous period</span></div>
+            <div class="chart-wrap">
+              <div class="chart-y"><span>100k</span><span>75k</span><span>50k</span><span>25k</span><span>0</span></div>
+              <div class="chart-main">
+                <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                <svg viewBox="0 0 700 210" preserveAspectRatio="none" class="chart-svg" aria-label="Revenue trend chart">
+                  <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff7900" stop-opacity=".25"/><stop offset="100%" stop-color="#ff7900" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 170 C35 165 42 140 78 145 S120 155 155 118 S205 130 235 105 S285 122 315 88 S360 105 395 75 S445 105 475 65 S525 80 555 54 S615 67 650 30 L700 42 L700 210 L0 210Z" fill="url(#area)"/>
+                  <path d="M0 170 C35 165 42 140 78 145 S120 155 155 118 S205 130 235 105 S285 122 315 88 S360 105 395 75 S445 105 475 65 S525 80 555 54 S615 67 650 30 L700 42" fill="none" stroke="#ff7900" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                  <circle cx="650" cy="30" r="5" fill="#ff7900" stroke="#fff" stroke-width="3"/>
+                </svg>
+                <div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              </div>
+            </div>
+          </section>
+          <section class="panel status-panel">
+            <div class="panel-heading"><div><h2>Order status</h2><p>Current order distribution</p></div><button class="dots-btn">•••</button></div>
+            <div class="donut-area"><div class="donut"><div><strong id="donutTotal">128</strong><small>Total orders</small></div></div></div>
+            <div class="status-legend">
+              <div><i class="dot dot-orange"></i><span>Delivered</span><strong id="legendDelivered">94</strong></div>
+              <div><i class="dot dot-yellow"></i><span>In progress</span><strong id="legendProgress">22</strong></div>
+              <div><i class="dot dot-gray"></i><span>Cancelled</span><strong id="legendCancelled">12</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel recent-panel">
+          <div class="panel-heading"><div><h2>Recent orders</h2><p>Stay on top of your latest activity</p></div><button class="text-btn" data-goto="orders">View all orders <span>→</span></button></div>
+          <div class="table-scroll"><table><thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>PRODUCT</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-orders">
+        <div class="page-heading"><div><div class="eyebrow">ORDER MANAGEMENT</div><h1>All orders</h1><p>Manage, track and organize every customer order.</p></div><button class="btn btn-primary" id="addOrderBtn"><span>＋</span> Create new order</button></div>
+        <div class="panel orders-panel">
+          <div class="orders-toolbar"><div class="tabs" id="statusTabs"><button class="tab active" data-filter="All">All orders <span id="tabAll">12</span></button><button class="tab" data-filter="New">New</button><button class="tab" data-filter="Pending Confirmation">Pending</button><button class="tab" data-filter="Confirmed">Confirmed</button><button class="tab" data-filter="Preparing">Preparing</button><button class="tab" data-filter="Shipped">Shipped</button><button class="tab" data-filter="Delivered">Delivered</button><button class="tab" data-filter="Cancelled">Cancelled</button></div>
+          <div class="toolbar-tools"><label class="search-box"><span>⌕</span><input id="orderSearch" placeholder="Search orders..."></label><select id="sortOrders" class="select-small"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="amount">Highest amount</option></select></div></div>
+          <div class="table-scroll"><table><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>ORDER ID</th><th>CUSTOMER</th><th>PRODUCT</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="ordersRows"></tbody></table></div>
+          <div class="table-footer"><span id="resultsCount">Showing 12 orders</span><div class="pagination"><button disabled>‹</button><button class="current">1</button><button>2</button><button>3</button><button>›</button></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-customers">
+        <div class="page-heading"><div><div class="eyebrow">CUSTOMER DIRECTORY</div><h1>Customers</h1><p>A simple view of people who have ordered from your store.</p></div></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Customer list</h2><p>Customers from your demo orders</p></div><label class="search-box"><span>⌕</span><input id="customerSearch" placeholder="Search customers..."></label></div><div class="table-scroll"><table><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>WILAYA</th><th>ORDERS</th><th>TOTAL SPENT</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-products">
+        <div class="page-heading"><div><div class="eyebrow">CATALOG OVERVIEW</div><h1>Products</h1><p>Products appearing in your current demo orders.</p></div><span class="demo-note">Sample catalog</span></div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="page-heading"><div><div class="eyebrow">PERFORMANCE</div><h1>Analytics</h1><p>A quick snapshot of your demo store activity.</p></div></div>
+        <div class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-top"><span>Average order value</span><span class="stat-icon orange">◈</span></div><div class="stat-value">1,940 <small>DZD</small></div><div class="stat-foot"><span class="trend">↗ 6.4%</span><span>sample metric</span></div></article><article class="stat-card"><div class="stat-top"><span>Delivery rate</span><span class="stat-icon green">✓</span></div><div class="stat-value">73.4%</div><div class="stat-foot"><span class="muted-trend">Based on demo data</span></div></article><article class="stat-card"><div class="stat-top"><span>Repeat customers</span><span class="stat-icon purple">♙</span></div><div class="stat-value">32</div><div class="stat-foot"><span class="muted-trend">Sample metric</span></div></article></div>
+        <div class="panel insight-panel"><div class="panel-heading"><div><h2>Quick insights</h2><p>Illustrative observations from sample data</p></div></div><div class="insight-list"><div><span class="insight-symbol">↗</span><div><strong>Most active product</strong><p>Everyday Sneakers — appears frequently in sample orders.</p></div></div><div><span class="insight-symbol">◷</span><div><strong>Orders to follow up</strong><p>Review pending confirmation orders and contact customers.</p></div></div><div><span class="insight-symbol">✓</span><div><strong>Delivery progress</strong><p>Update order statuses to keep your dashboard accurate.</p></div></div></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Manage your demo workspace preferences.</p></div></div>
+        <div class="panel settings-panel"><div class="setting-row"><div><strong>Workspace name</strong><p>Displayed in your seller workspace.</p></div><input class="setting-input" value="My Instagram Store"></div><div class="setting-row"><div><strong>Currency</strong><p>Currency used for order totals.</p></div><select class="select-small"><option>DZD — Algerian Dinar</option><option>EUR — Euro</option><option>USD — US Dollar</option></select></div><div class="setting-row"><div><strong>Demo data</strong><p>Restore the original sample orders and metrics.</p></div><button class="btn btn-outline" id="resetData">Reset demo data</button></div><div class="setting-row"><div><strong>Data storage</strong><p>This version stores changes in this browser only.</p></div><span class="local-badge"><i></i> Local storage</span></div><div class="settings-warning"><strong>Demo environment</strong><p>No real account, server, or cloud database is connected. Do not enter real customer information.</p></div></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 SmartOrder. Built to keep business moving.</span><span><i></i> Demo workspace · Local data</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">ORDER WORKSPACE</div><h2 id="modalTitle">Create new order</h2><p>Enter customer and order details below.</p></div><button class="close-modal" id="closeModal">×</button></div>
+      <form id="orderForm">
+        <input type="hidden" id="editId">
+        <div class="form-section-title">CUSTOMER INFORMATION</div>
+        <div class="form-grid"><label>Customer name *<input id="customerName" required placeholder="e.g. Sarah Benali"></label><label>Phone number *<input id="customerPhone" required placeholder="05XX XX XX XX"></label><label class="full">Delivery address<input id="customerAddress" placeholder="Street, building, area"></label><label>Wilaya<select id="customerWilaya"><option value="">Select wilaya</option><option>Algiers</option><option>Oran</option><option>Chlef</option><option>Blida</option><option>Constantine</option><option>Tipaza</option><option>Tizi Ouzou</option><option>Setif</option><option>Other</option></select></label></div>
+        <div class="form-section-title">ORDER DETAILS</div>
+        <div class="form-grid"><label>Product name *<input id="productName" required placeholder="Product name"></label><label>Quantity *<input id="quantity" type="number" min="1" value="1" required></label><label>Unit price (DZD) *<input id="unitPrice" type="number" min="0" value="2500" required></label><label>Size / Color<input id="variant" placeholder="e.g. Black / 42"></label><label>Status<select id="orderStatus"><option>New</option><option>Pending Confirmation</option><option>Confirmed</option><option>Preparing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></label><label>Total amount<input id="totalAmount" readonly value="2,500 DZD"></label><label class="full">Additional notes<textarea id="orderNotes" rows="2" placeholder="Optional notes..."></textarea></label></div>
+        <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary"><span>✓</span> Save order</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"><span>✓</span><div><strong>Success</strong><small>Changes saved locally.</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
